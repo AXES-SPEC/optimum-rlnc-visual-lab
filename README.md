@@ -1,51 +1,56 @@
 # Optimum RLNC Visual Lab
 
-An independent, community-built educational project that helps make **Random Linear Network Coding (RLNC)** easier to understand through interactive visual demonstrations.
+An independent, community-built educational project that makes **Random Linear Network Coding (RLNC)** easier to understand through interactive visual experiments.
 
-The lab explores how data blocks can be combined into coded packets, how packet loss affects transmission, and how a receiver can recover the original data when it receives enough independent coded packets.
+**Live demo:** https://axes-spec.github.io/optimum-rlnc-visual-lab/
 
-> **Project status:** Early educational prototype. This project is not an official Optimum product, does not connect to the Optimum network, and does not reproduce Optimum's production implementation.
+## Current version: v3.0
 
-## What the prototype demonstrates
+The lab now includes:
 
-- Four example source data blocks
-- Binary coding coefficients that indicate which blocks are included
-- XOR-based packet combination
-- A guided, step-by-step coding walkthrough
-- Simulated packet transmission and packet loss
-- A receiver-side rank check to illustrate whether enough independent packets arrived
+- Four example source data blocks and an XOR coding example
+- A network topology with one sender, two relay paths, and one receiver
+- Relay availability toggles to simulate a relay-node failure
+- Adjustable packet-loss rate and coded-packet count
+- Random coded-packet generation using binary coefficient vectors
+- Receiver-side Gaussian elimination over GF(2) to calculate matrix rank
+- A decoding indicator showing when four independent equations have arrived
+- A simplified comparison between uncoded block delivery and RLNC recovery
 
 ## Try it locally
 
-The project is a standalone HTML prototype and requires no package installation or build step.
+The project is a standalone HTML page and requires no package installation or build step.
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open `index.html` in a modern web browser.
-3. Use the guided walkthrough to follow the coding example.
-4. Adjust the packet-loss setting and run the transmission simulation.
+3. Change the packet-loss rate, packet count, or relay availability.
+4. Select **Run experiment** and inspect the packet journey, matrix rank, and recovery result.
 
-## A note on the mathematics
+## How the educational model works
 
-The current walkthrough uses a deliberately simplified binary example over **GF(2)**. In this field, addition is XOR. The packet-loss simulator generates binary coefficient vectors and uses Gaussian elimination over GF(2) to calculate the rank of the received coding matrix.
+The demonstration uses four source blocks represented as binary strings. Each coded packet is created from a non-zero binary coefficient vector. A coefficient of 1 includes a source block; a coefficient of 0 excludes it. Included blocks are combined with XOR.
 
-This is intended to teach the core idea. Practical RLNC systems may use larger finite fields, different packet formats, and implementation details that are outside the scope of this prototype.
+The receiver calculates the rank of the received coefficient matrix using Gaussian elimination over **GF(2)**. A rank of 4 means the four source blocks can be reconstructed in this simplified model. The receiver needs independent equations, not merely a large packet count.
+
+## Important limitations
+
+This is a teaching model, not a faithful implementation or performance benchmark of Optimum's production network. It uses GF(2), simplified relay selection, and randomly simulated packet loss. Real systems may use different finite fields, packet formats, routing, scheduling, and recovery mechanisms.
 
 ## Roadmap
 
-- [x] Explain source blocks and coding coefficients
-- [x] Demonstrate XOR-based coded payload generation
-- [x] Simulate packet loss and received-matrix rank
-- [ ] Animate packets moving from sender to receiver
-- [ ] Add an interactive network-topology view
-- [ ] Add a clearer decoding demonstration
-- [ ] Compare educational GF(2) examples with larger finite-field examples
+- [x] Explain source blocks, coefficients, and XOR coding
+- [x] Simulate packet loss and calculate received-matrix rank
+- [x] Show a sender, two relay paths, and a receiver
+- [x] Simulate relay-node failures
+- [x] Compare simplified uncoded delivery with RLNC recovery
+- [ ] Add step-by-step packet animation across the topology
+- [ ] Add configurable finite-field examples beyond GF(2)
+- [ ] Add experiment history and exportable results
 - [ ] Incorporate community and technical-review feedback
 
-## Contributing and feedback
+## Feedback and contributions
 
-Questions, corrections, suggestions, and educational improvements are welcome. Please open a GitHub issue to report a problem or propose an improvement.
-
-When reporting a simulation result, include the settings used and the steps needed to reproduce it.
+Suggestions, corrections, and educational improvements are welcome. Please open a GitHub issue and include the experiment settings and steps needed to reproduce any reported result.
 
 ## Disclaimer
 
