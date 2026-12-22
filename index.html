@@ -12,6 +12,16 @@
 <header class="top"><img class="logo" src="assets/optimum-logo.webp" alt="Optimum official logo"><div><div class="eyebrow">Independent community learning project · v3.0</div><div style="font-weight:800">Optimum RLNC Visual Lab</div></div></header>
 <h1>See how data survives packet loss</h1>
 <p class="sub">Explore how Random Linear Network Coding can send coded combinations of data, use multiple relay paths, and recover a message when enough independent packets arrive</p>
+<section class="panel full" style="margin-bottom:15px">
+<h2>Quick start · How to use this lab</h2>
+<div class="step"><div class="num">1</div><div><b>Choose your network paths</b><div class="muted">Keep Relay A and Relay B online, or switch one off to explore what happens when a relay fails</div></div></div>
+<div class="step"><div class="num">2</div><div><b>Set packet loss</b><div class="muted">Move the packet-loss slider. A higher percentage means more packets may be lost in transit</div></div></div>
+<div class="step"><div class="num">3</div><div><b>Choose how many coded packets to send</b><div class="muted">Use the packet-count slider to send between 4 and 20 coded packets</div></div></div>
+<div class="step"><div class="num">4</div><div><b>Run the experiment</b><div class="muted">Tap “Run experiment” and watch which packets arrive or get lost along each relay path</div></div></div>
+<div class="step"><div class="num">5</div><div><b>Understand the results</b><div class="muted">Check packets received, matrix rank, and decoding status. Rank 4 means the four original blocks are recoverable in this simplified model</div></div></div>
+<div class="step"><div class="num">6</div><div><b>Compare and experiment again</b><div class="muted">Compare uncoded delivery with RLNC recovery, change the settings, and run again. Results vary because packet loss and coded combinations are randomized</div></div></div>
+<p class="note">Tip: Start with both relays online, 0% packet loss, and 10 packets. Then increase packet loss or switch off a relay to see how the outcome changes. Select “Reset” to restore the default settings</p>
+</section>
 <div class="grid">
 <section class="panel full">
 <h2>1 · Explore the network topology</h2>
